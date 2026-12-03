@@ -1,0 +1,17 @@
+{
+  "skill": "matlab-bode-step-analyzer",
+  "backend": "python-control-mock",
+  "dry_run": true,
+  "bode_margins": {
+    "gain_crossover_rad_s": 5.54,
+    "phase_margin_deg": 48.2,
+    "gain_margin_db": null,
+    "dc_gain": 1.0
+  },
+  "closed_loop_step": {
+    "final_value": 0.5,
+    "overshoot_pct": 16.3,
+    "settling_time_2pct_s": 1.92
+  },
+  "stable_margins": true
+}
