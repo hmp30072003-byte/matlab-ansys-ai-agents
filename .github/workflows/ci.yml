@@ -24,7 +24,11 @@ jobs:
 
       - name: Lint skill scripts and tests
         run: |
-          ruff check .agents/skills tests
+          if [ -d ".agents/skills" ]; then
+            ruff check --select E,F,W,I .agents/skills tests
+          else
+            ruff check --select E,F,W,I tests
+          fi
 
       - name: Validate SKILL.md frontmatter
         run: |
