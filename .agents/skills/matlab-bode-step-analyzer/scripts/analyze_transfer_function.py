@@ -206,7 +206,7 @@ def run_analysis(
                 backend = "matlab-engine-live"
             finally:
                 eng.quit()
-        except Exception:
+        except (ImportError, RuntimeError, OSError):
             backend = "python-control-fallback"
 
     bode = compute_bode_margins(num, den, freq_min=freq_min, freq_max=freq_max)

@@ -2,16 +2,31 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
-import sys
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
-SCRIPTS_DIR = Path(__file__).resolve().parent.parent / ".agents" / "skills" / "matlab-bode-step-analyzer" / "scripts"
-sys.path.insert(0, str(SCRIPTS_DIR))
 
-import analyze_transfer_function as target  # noqa: E402
+def _load_target() -> ModuleType:
+    script_path = (
+        Path(__file__).resolve().parent.parent
+        / ".agents"
+        / "skills"
+        / "matlab-bode-step-analyzer"
+        / "scripts"
+        / "analyze_transfer_function.py"
+    )
+    spec = importlib.util.spec_from_file_location("skill_target", script_path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+target = _load_target()
 
 
 def test_second_order_bode_margins() -> None:
