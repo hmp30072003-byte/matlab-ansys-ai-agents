@@ -1,0 +1,8 @@
+{
+  "design_id": "motorcad-demagnetization-checker-revA",
+  "nominal_load": 0.92,
+  "safety_factor_target": 1.4,
+  "ambient_temp_c": 25.0,
+  "max_allowable_temp_c": 155.0,
+  "tolerance_pct": 2.0
+}

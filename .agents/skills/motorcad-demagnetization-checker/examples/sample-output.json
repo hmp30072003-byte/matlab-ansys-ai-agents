@@ -1,0 +1,12 @@
+{
+  "skill": "motorcad-demagnetization-checker",
+  "track": "ansys_cae",
+  "backend": "mock",
+  "dry_run": true,
+  "results": {
+    "peak_temp_c": 61.63,
+    "thermal_margin_c": 93.37,
+    "effective_safety_factor": 1.8895,
+    "gate_passed": true
+  }
+}
